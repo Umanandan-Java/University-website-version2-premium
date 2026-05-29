@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-anu-blue: #002147;
+  --color-anu-blue-dark: #001229;
+  --color-anu-blue-light: #0d386c;
+  --color-anu-gold: #C5A059;
+  --color-anu-gold-dark: #aa8540;
+  --color-anu-gold-light: #E2CE9C;
+  --color-bg-cream: #F8F7F3;
+  --color-ink: #1A1A1A;
+  --color-ink-muted: rgba(26, 26, 26, 0.7);
+  
+  --font-serif: "Playfair Display", Playfair, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  background-color: var(--color-bg-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  text-rendering: geometricPrecision;
+}
+
+/* Theme-aligned text selection */
+::selection {
+  background: color-mix(in srgb, var(--color-anu-gold) 55%, white);
+  color: var(--color-anu-blue-dark);
+}
+
+::-moz-selection {
+  background: color-mix(in srgb, var(--color-anu-gold) 55%, white);
+  color: var(--color-anu-blue-dark);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Premium motion polish */
+@keyframes anu-section-glide {
+  0% {
+    transform: translateY(18px);
+    opacity: 0;
+    filter: blur(4px);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes anu-card-sheen {
+  0% {
+    transform: translateX(-160%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.anu-motion-section {
+  animation: anu-section-glide 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anu-lux-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.anu-lux-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+  transform: translateX(-160%);
+  pointer-events: none;
+}
+
+.anu-lux-card:hover::after {
+  animation: anu-card-sheen 0.9s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .anu-motion-section,
+  .anu-lux-card:hover::after {
+    animation: none !important;
+  }
+}
+
+/* Custom gorgeous scrollbar for premium look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F7F3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C5A059;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #002147;
+}
+
+/* Custom high-contrast layout classes for Luxury Theme Recipe 12 */
+.oval-frame {
+  border-radius: 180px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.oval-frame:hover {
+  transform: scale(1.02);
+}
+
+@keyframes anu-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
